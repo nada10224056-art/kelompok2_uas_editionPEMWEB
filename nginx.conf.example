@@ -1,0 +1,19 @@
+server {
+    listen 443 ssl http2;
+    server_name contoh.com;
+    root /var/www/uno;
+    index landing.php index.php;
+    # ssl_certificate ... ; ssl_certificate_key ... ;
+    rewrite ^/aksi/([a-z_]+)$ /router.php?r=$1 last;
+    location ~ ^/(backend|config|database|cron|cli|api)/ { deny all; }
+    location ~ /\.            { deny all; }
+    location ~* \.(sql|md|env|example)$ { deny all; }
+    location / { try_files $uri $uri/ =404; }
+    location ~ \.php$ {
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        fastcgi_param HTTPS on;
+        fastcgi_pass unix:/run/php/php8.2-fpm.sock;
+    }
+}
+server { listen 80; server_name contoh.com; return 301 https://$host$request_uri; }
