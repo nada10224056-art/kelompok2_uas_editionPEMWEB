@@ -3,10 +3,9 @@ require 'api/middleware.php';
 if (role() === 'admin' || role() === 'barber') { header('Location: ' . role() . '.php'); exit; }
 cekDanHanguskanAntrean();
 $s = setting();
-$layanan = q("SELECT * FROM layanan ORDER BY nama_layanan ASC");
-$barber = q("SELECT id_user,nama FROM users WHERE role='barber' ORDER BY nama ASC");
-
-$aturan = "Jeda antar jadwal barber yang sama {$s['jeda_booking_menit']} menit setelah durasi layanan.";
+$layanan = q("SELECT * FROM layanan");
+$barber = q("SELECT id_user,nama FROM users WHERE role='barber'");
+$aturan = "Jeda antar jadwal barber yang sama {$s['jeda_booking_menit']} menit setelah durasi layanan. Terlambat lebih dari {$s['toleransi_hangus_menit']} menit, antrean otomatis hangus.";
 
 wajib('pelanggan');
     kepala('Dashboard');
