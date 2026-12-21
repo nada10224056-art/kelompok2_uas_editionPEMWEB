@@ -23,4 +23,4 @@ kepala('Potong rambut tanpa antre lama'); ?>
  <section><h2>Kapster kami</h2><div class="grid three"><?php foreach ($barber as $b) echo "<article class='card kapster'><span>".e(substr($b['nama'],0,1))."</span><h3>".e($b['nama'])."</h3></article>"; ?></div></section>
  <section><h2>Cara booking dari jauh</h2><ol class="alur"><li>Daftar atau masuk sebagai pelanggan.</li><li>Pilih layanan, barber, tanggal, dan jam.</li><li>Simpan nomor antrean Anda, lalu datang tepat waktu.</li></ol><p class="muted"><?= e($aturan) ?></p></section>
 </main>
-<?php kaki();
+<?php kaki(); 
